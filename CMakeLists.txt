@@ -3,12 +3,8 @@ cmake_minimum_required(VERSION 3.11.0)
 set(VERSION_OUT_DIR "${CMAKE_BINARY_DIR}/gitVersion")
 include(3rd/Version.cmake/CMake/Version.cmake)
 
-if(DEFINED VERSION_SEMANTIC AND NOT "${VERSION_SEMANTIC}" STREQUAL "")
-    project(CHS_SDK VERSION ${VERSION_SEMANTIC}
-        LANGUAGES C CXX)
-else()
-    project(CHS_SDK LANGUAGES C CXX)
-endif()
+project(CHS_SDK VERSION ${_VERSION_SEMANTIC}
+    LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
